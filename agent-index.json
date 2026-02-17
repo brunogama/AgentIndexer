@@ -1,0 +1,41 @@
+{
+  "packages": [
+    "./Core/Networking/Package.swift",
+    "./Networking/Package.swift",
+    "./Integrity/Package.swift",
+    "./LivenessDetection/Package.swift"
+  ],
+  "layers": {
+    "uiSuffixes": ["UI"],
+    "domainSuffixes": ["Domain"],
+    "servicesSuffixes": ["Services"]
+  },
+  "rules": [
+    { "fromLayer": "domain", "cannotImportLayers": ["ui"] },
+    { "fromLayer": "services", "cannotImportLayers": ["ui"] },
+    { "fromLayer": "ui", "canImportLayers": ["domain", "services"] }
+  ],
+  "indexing": {
+    "publicOnly": false,
+    "excludePaths": ["Build", ".build", "DerivedData", "Carthage", "Pods", ".git"]
+  },
+  "build": {
+    "enabled": true,
+    "workspace": "Apps/Inter/Inter.xcworkspace",
+    "scheme": "Inter",
+    "configuration": "Debug",
+    "derivedData": "Build/DerivedData/AgentIndex",
+    "destination": "generic/platform=iOS"
+  },
+  "indexstore": {
+    "enabled": true,
+    "libIndexStoreDylib": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/libIndexStore.dylib",
+    "databaseDir": "Docs/AgentIndex/.indexstoredb"
+  },
+  "sourcekitten": {
+    "enabled": false,
+    "toolPath": "sourcekitten",
+    "mode": "doc",
+    "extraArgs": ["-workspace","Apps/Inter/Inter.xcworkspace","-scheme","Inter","-configuration","Debug"]
+  }
+}

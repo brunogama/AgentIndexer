@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Ensure indexes are fresh before pushing (build optional; adjust if too slow).
+ROOT="$(git rev-parse --show-toplevel)"
+swift run -c release --package-path "$ROOT/Tools/AgentIndexer" agent-index update --repo-root "$ROOT" || true

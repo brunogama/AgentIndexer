@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Fast incremental index before commit (no build).
+ROOT="$(git rev-parse --show-toplevel)"
+swift run -c release --package-path "$ROOT/Tools/AgentIndexer" agent-index update --repo-root "$ROOT" --no-build || true
